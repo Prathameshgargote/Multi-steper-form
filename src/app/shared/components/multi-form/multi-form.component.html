@@ -1,0 +1,375 @@
+<mat-stepper>
+  <!-- personal detail  -->
+
+  <mat-step [stepControl]="personaldetailForm">
+    <form [formGroup]="personaldetailForm">
+      <!-- frist name -->
+      <mat-form-field appearance="outline">
+        <mat-label>frist Name </mat-label>
+        <input type="text" matInput formControlName="firstname" />
+        <mat-error
+          *ngIf="p['firstname'].touched && p['firstname'].hasError('required')"
+        >
+          Empalyee Name must Resqured....
+        </mat-error>
+        <mat-error
+          *ngIf="p['firstname'].dirty && p['firstname'].hasError('maxlength')"
+        >
+          Empalyee Name should not more than 12 caractors....
+        </mat-error>
+
+        <mat-error
+          *ngIf="
+            p['firstname'].dirty && p['firstname'].hasError('NoSpaceError')
+          "
+        >
+          {{p['firstname'].errors?.['NoSpaceError']}}
+        </mat-error>
+      </mat-form-field>
+      <!-- last name  -->
+      <mat-form-field appearance="outline">
+        <mat-label>Last Name </mat-label>
+        <input type="text" matInput formControlName="lastname" />
+        <mat-error
+          *ngIf="p['lastname'].touched && p['lastname'].hasError('required')"
+        >
+          Empalyee last Name must Resqured....
+        </mat-error>
+        <mat-error
+          *ngIf="p['lastname'].dirty && p['lastname'].hasError('maxlength')"
+        >
+          Empalyee last Name should not more than 12 caractors....
+        </mat-error>
+        <mat-error
+          *ngIf="p['lastname'].dirty && p['lastname'].hasError('NoSpaceError')"
+        >
+          {{p['lastname'].errors?.['NoSpaceError']}}
+        </mat-error>
+      </mat-form-field>
+      <!-- email  -->
+      <mat-form-field appearance="outline">
+        <mat-label> Email </mat-label>
+        <input type="text" matInput formControlName="email" />
+        <mat-error
+          *ngIf="p['email'].touched && p['email'].hasError('required')"
+        >
+          Email Should be Required..
+        </mat-error>
+
+        <mat-error *ngIf="p['email'].touched && p['email'].hasError('pattern')">
+          Email Should be in valid pattern {{ "Eg: pty@xyz.com" }}
+        </mat-error>
+      </mat-form-field>
+      <!-- contact  -->
+      <mat-form-field appearance="outline">
+        <mat-label> Contact </mat-label>
+        <input type="text" matInput formControlName="contact" />
+        <mat-error
+          *ngIf="p['contact'].touched && p['contact'].hasError('required')"
+        >
+          Contact Should be in required
+        </mat-error>
+        <mat-error
+          *ngIf="p['contact'].dirty && p['contact'].hasError('phoneError')"
+        >
+          Contact Should be start from 6-9 and atleast 10 charactor
+        </mat-error>
+      </mat-form-field>
+
+      <!-- date of birth  -->
+      <mat-form-field appearance="outline">
+        <mat-label>Date Of Birth</mat-label>
+        <input
+          type="text"
+          matInput
+          [matDatepicker]="dobdate"
+          formControlName="dob"
+        />
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle
+          matSuffix
+          [for]="dobdate"
+        ></mat-datepicker-toggle>
+        <mat-datepicker #dobdate></mat-datepicker>
+        <mat-error *ngIf="p['dob'].touched && p['dob'].hasError('required')">
+          Date Of Brith must be Required.
+        </mat-error>
+        <mat-error *ngIf="p['dob'].touched && p['dob'].hasError('ErrorofDOB')">
+          {{p['dob'].errors?.['ErrorofDOB']}}
+        </mat-error>
+      </mat-form-field>
+      <!-- gender  -->
+      <mat-form-field appearance="outline">
+        <mat-label>Select Gender</mat-label>
+        <mat-select formControlName="gender">
+          <mat-option
+            [value]="gen"
+            *ngFor="let gen of ['male', 'female', 'other']"
+            >{{ gen }}</mat-option
+          >
+        </mat-select>
+        <mat-error
+          *ngIf="p['gender'].touched && p['gender'].hasError('required')"
+        >
+          Gender Should br required...
+        </mat-error>
+      </mat-form-field>
+      <!-- marrital status  -->
+      <mat-form-field appearance="outline">
+        <mat-label>Select Marital Status</mat-label>
+        <mat-select formControlName="marritalstatus">
+          <mat-option
+            [value]="status"
+            *ngFor="let status of ['single', 'married', 'other']"
+            >{{ status }}</mat-option
+          >
+        </mat-select>
+        <mat-error
+          *ngIf="
+            p['marritalstatus'].touched &&
+            p['marritalstatus'].hasError('required')
+          "
+        >
+          marrital status Should be required...
+        </mat-error>
+      </mat-form-field>
+
+      <div class="button-group">
+        <button mat-raised-button matStepperNext type="button" color="primary">
+          Next
+        </button>
+      </div>
+    </form>
+  </mat-step>
+
+  <!-- document detail   -->
+  <mat-step [stepControl]="documentuplodform">
+    <form [formGroup]="documentuplodform">
+      <mat-form-field appearance="outline">
+        <mat-label> PAN Card Number </mat-label>
+        <input type="text" matInput formControlName="pancard" />
+        <mat-error
+          *ngIf="d['pancard'].touched && d['pancard'].hasError('required')"
+        >
+          Pan Card number required filed..
+        </mat-error>
+        <mat-error
+          *ngIf="d['pancard'].dirty && d['pancard'].hasError('pattern')"
+        >
+          Pan Card number should in valid pattern
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Upload pan card</mat-label>
+        <input type="file" hidden #fileInput (change)="onFileChange($event)" />
+        <input
+          formControlName="panFile"
+          matInput
+          [value]="selectedFileName"
+          placeholder="Choose file"
+          readonly
+          (click)="fileInput.click()"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          (click)="fileInput.click()"
+          type="button"
+        >
+          <mat-icon>attach_file</mat-icon>
+        </button>
+
+        <mat-error
+          *ngIf="
+            documentuplodform.get('panFile')?.touched &&
+            documentuplodform.get('panFile')?.hasError('required')
+          "
+        >
+          Pan Card must upload required..
+        </mat-error>
+        <mat-error
+          *ngIf="
+            documentuplodform.get('panFile')?.touched &&
+            documentuplodform.get('panFile')?.hasError('sizeError')
+          "
+        >
+          {{d['panFile'].errors?.['sizeError']}}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label> ADHAR Card Detail </mat-label>
+        <input type="text" matInput formControlName="adhar" />
+        <mat-error
+          *ngIf="d['adhar'].touched && d['adhar'].hasError('required')"
+        >
+          Pan Card number required filed..
+        </mat-error>
+        <mat-error *ngIf="d['adhar'].dirty && d['adhar'].hasError('pattern')">
+          Pan Card number should in valid pattern
+        </mat-error>
+      </mat-form-field>
+      <div class="button-group">
+        <button type="button" matStepperNext mat-raised-button color="primary">
+          Next
+        </button>
+      </div>
+    </form>
+  </mat-step>
+  <!-- Address Detail   -->
+  <mat-step>
+    <form [formGroup]="AddressDetail">
+      <div class="row">
+        <div class="col-md-6">
+          <h3>Current Address</h3>
+          <div class="currentAdress" formGroupName="currentAddress">
+            <!-- address line 1  -->
+            <mat-form-field appearance="outline">
+              <mat-label> Address line 1 </mat-label>
+              <input type="text" matInput formControlName="addressline1" />
+            </mat-form-field>
+            <!-- adress line 2  -->
+            <mat-form-field appearance="outline">
+              <mat-label> Address line 2 </mat-label>
+              <input type="text" matInput formControlName="addressline2" />
+            </mat-form-field>
+            <!-- country  -->
+            <mat-form-field appearance="outline">
+              <mat-label> Country</mat-label>
+              <mat-select formControlName="country">
+                <mat-option
+                  [value]="country"
+                  *ngFor="let country of CountryArr"
+                  >{{ country.Country }}</mat-option
+                >
+              </mat-select>
+              <mat-error
+                *ngIf="
+                  a['country'].touched && a['country'].hasError('required')
+                "
+              >
+                country must be select
+              </mat-error>
+            </mat-form-field>
+            <!-- state   -->
+            <mat-form-field appearance="outline">
+              <mat-label> State </mat-label>
+              <mat-select formControlName="state">
+                <mat-option
+                  [value]="country.name"
+                  *ngFor="let country of StateArr"
+                  >{{ country.name }}</mat-option
+                >
+              </mat-select>
+              <mat-error
+                *ngIf="a['state'].touched && a['state'].hasError('required')"
+              >
+                country must be select
+              </mat-error>
+            </mat-form-field>
+            <!-- city  -->
+            <mat-form-field appearance="outline">
+              <mat-label> City </mat-label>
+              <input type="text" matInput formControlName="city" />
+              <mat-error
+                *ngIf="a['city'].touched && a['city'].hasError('required')"
+              >
+                City is required
+              </mat-error>
+            </mat-form-field>
+            <!-- pincode  -->
+            <mat-form-field appearance="outline">
+              <mat-label> PinCode </mat-label>
+              <input type="text" matInput formControlName="pincode" />
+              <mat-error
+                *ngIf="
+                  a['pincode'].touched && a['pincode'].hasError('required')
+                "
+              >
+                Pincode is required
+              </mat-error>
+
+              <mat-error
+                *ngIf="
+                  (a['pincode'].dirty && a['pincode'].hasError('maxlength')) ||
+                  a['pincode'].hasError('minlength')
+                "
+              >
+                Pincode must be 6 digit
+              </mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <h3>Permanant Address</h3>
+          <div class="permenattAddress" formGroupName="permenattAddress">
+            <!-- address line 1  -->
+            <mat-form-field appearance="outline">
+              <mat-label> Address Line 1 </mat-label>
+              <input type="text" matInput formControlName="addressline1" />
+            </mat-form-field>
+            <!-- adress line 2  -->
+            <mat-form-field appearance="outline">
+              <mat-label> Address Line 2 </mat-label>
+              <input type="text" matInput formControlName="addressline2" />
+            </mat-form-field>
+            <!-- country  -->
+            <mat-form-field appearance="outline">
+              <mat-label> Country</mat-label>
+              <mat-select formControlName="country">
+                <mat-option
+                  [value]="country"
+                  *ngFor="let country of CountryArr"
+                  >{{ country.Country }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+            <!-- state   -->
+            <mat-form-field appearance="outline">
+              <mat-label> State </mat-label>
+              <mat-select formControlName="state">
+                <mat-option
+                  [value]="country.name"
+                  *ngFor="let country of stateArrparemrent"
+                  >{{ country.name }}</mat-option
+                >
+              </mat-select>
+            </mat-form-field>
+            <!-- city  -->
+            <mat-form-field appearance="outline">
+              <mat-label> City </mat-label>
+              <input type="text" matInput formControlName="city" />
+            </mat-form-field>
+            <!-- pincode  -->
+            <mat-form-field appearance="outline">
+              <mat-label> PinCode </mat-label>
+              <input type="text" matInput formControlName="pincode" />
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="col-md-12">
+          <section class="example-section">
+            <mat-checkbox class="example-margin" formControlName="isAddsame"
+              >Is Current and Parement Address same?</mat-checkbox
+            >
+          </section>
+        </div>
+      </div>
+      <div class="button-group">
+        <button matStepperNext mat-raised-button color="primary">Next</button>
+      </div>
+    </form>
+  </mat-step>
+
+  <mat-step>
+    <form>
+      <mat-form-field appearance="outline">
+        <mat-label> Name </mat-label>
+        <input type="text" matInput />
+      </mat-form-field>
+    </form>
+  </mat-step>
+</mat-stepper>
